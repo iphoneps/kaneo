@@ -41,7 +41,7 @@ WORKDIR /app/apps/web
 RUN pnpm exec vp run --no-cache build && find dist -type f -name '*.map' -delete
 
 # Production stage with specific version
-FROM nginx:1.30.6-alpine AS runtime
+FROM nginx:1.30.8-alpine AS runtime
 
 # Only runtime storage needs write access, including for an arbitrary UID.
 RUN addgroup -g 1001 appuser && \
