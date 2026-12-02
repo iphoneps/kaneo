@@ -15,17 +15,20 @@ assert.equal(
   "9.0.9",
   "Update this backport test when glob changes its minimatch dependency",
 );
-const { Minimatch: CjsMinimatch } = glob("minimatch");
-const { Minimatch: EsmMinimatch } = await import(
+const cjs = glob("minimatch");
+const esm = await import(
   pathToFileURL(glob.resolve("minimatch").replace("/commonjs/", "/esm/"))
 );
 const optimizationLevel = 2;
 
 // GHSA-g3hv-75wg-m249; minimatch 9 has no braceExpandMax option, so the
 // backport uses the 11.0.1 default limit of 100,000 patterns.
-for (const [format, Minimatch] of [
-  ["cjs", CjsMinimatch],
-  ["esm", EsmMinimatch],
+for (const [
+  format,
+  { Minimatch, minimatch, escape, unescape, braceExpand },
+] of [
+  ["cjs", cjs],
+  ["esm", esm],
 ]) {
   test(`minimatch ${format} caps **/.. splits`, () => {
     const pattern = Array(30).fill("**/../a/b").join("/");
@@ -45,5 +48,45 @@ for (const [format, Minimatch] of [
     assert.equal(large.set.length, 2000);
     assert.equal(large.match("y/999"), true);
     assert.equal(large.match(".y/5"), false);
+  });
+
+  // GHSA-c859-jr93-m5j4; upstream fix: isaacs/minimatch 784603e (11.0.8).
+  // minimatch 9 escape() has no magicalBraces option, so only the leading
+  // !/# and escaped-backslash parts apply.
+  const win = { windowsPathsNoEscape: true };
+
+  test(`minimatch ${format} escape() does not leave a leading ! negation`, () => {
+    for (const o of [{}, win]) {
+      const p = escape("!secret.txt", o);
+      assert.equal(minimatch("!secret.txt", p, o), true, p);
+      assert.equal(minimatch("passwd", p, o), false, p);
+      assert.equal(minimatch("secret.txt", p, o), false, p);
+      assert.equal(unescape(p, o), "!secret.txt");
+    }
+    const p = escape("!a", win);
+    assert.equal(minimatch("b", p, { ...win, noext: true }), false);
+    assert.equal(minimatch("a", p, { ...win, noext: true }), false);
+  });
+
+  test(`minimatch ${format} escape() does not leave a leading # comment`, () => {
+    for (const o of [{}, win]) {
+      const p = escape("#notes.md", o);
+      assert.equal(minimatch("#notes.md", p, o), true, p);
+      assert.equal(minimatch("notes.md", p, o), false, p);
+      assert.equal(unescape(p, o), "#notes.md");
+    }
+  });
+
+  test(`minimatch ${format} escaped backslashes survive brace expansion`, () => {
+    const p = `${escape("x\\*")}.{js,ts}`;
+    assert.equal(minimatch("x\\*.js", p), true);
+    assert.equal(minimatch("x\\anything.js", p), false);
+    const p2 = escape("x\\*{,}");
+    assert.equal(minimatch("x\\anything", p2), false);
+    assert.equal(minimatch("x\\*", p2), true);
+    assert.deepEqual(braceExpand("a\\{b,c}"), ["a{b,c}"]);
+    assert.deepEqual(braceExpand("a\\\\{b,c}"), ["a\\\\b", "a\\\\c"]);
+    assert.equal(minimatch("a\\b", "a\\\\{b,c}"), true);
+    assert.equal(minimatch("ab", "a\\\\{b,c}"), false);
   });
 }
