@@ -53,5 +53,11 @@ version and the lockfile resolves it without the override.
 11.0.1, while glob 10 under `archiver` requires minimatch 9. The checked-in pnpm
 patch backports the upstream change: `**/..` splitting stops at 100,000 patterns
 (minimatch 9 has no `braceExpandMax` option) and sets of more than 1,000 patterns
-are not deduped. `pnpm test:security` covers both limits. Remove the patch once
-the BrowserStack SDK resolves minimatch 11.0.1 or later.
+are not deduped.
+
+[GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)
+(`escape()` output that matches more or less than the literal input) is fixed
+in minimatch 11.0.8. The patch also backports that change: `escape()` escapes a
+leading `!` or `#`, and brace expansion keeps escaped backslashes escaped.
+`pnpm test:security` covers both backports. Remove the patch once the
+BrowserStack SDK resolves minimatch 11.0.8 or later.

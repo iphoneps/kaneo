@@ -8,9 +8,12 @@ minimumReleaseAgeExclude:
 overrides:
   "get-uri>basic-ftp": 6.2.6
   follow-redirects: ">=1.16.2 <2"
+  # browserstack-node-sdk pins ws 8.21.0; 8.23.0 fixes GHSA-37g9-w4hg-h9qr.
+  ws: ">=8.23.0 <9"
 allowBuilds:
   protobufjs: false
 patchedDependencies:
   http-cache-semantics@4.3.0: patches/http-cache-semantics@4.3.0.patch
-  # glob 10 under browserstack-node-sdk needs minimatch 9; GHSA-g3hv-75wg-m249 limits ship in 11.0.1.
+  # glob 10 under browserstack-node-sdk needs minimatch 9; GHSA-g3hv-75wg-m249 limits ship in 11.0.1
+  # and the GHSA-c859-jr93-m5j4 escape() fix in 11.0.8.
   minimatch@9.0.9: patches/minimatch@9.0.9.patch

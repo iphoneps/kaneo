@@ -1,0 +1,80 @@
+diff --git a/dist/commonjs/ignore.js b/dist/commonjs/ignore.js
+index 5f1fde0680dea3736262381efa776c7f8268a70d..aafe7d067da49672bcc875e190c220257dff2ef6 100644
+--- a/dist/commonjs/ignore.js
++++ b/dist/commonjs/ignore.js
+@@ -22,13 +22,14 @@ class Ignore {
+     absoluteChildren;
+     platform;
+     mmopts;
+-    constructor(ignored, { nobrace, nocase, noext, noglobstar, platform = defaultPlatform, }) {
++    constructor(ignored, { nobrace, nocase, noext, noglobstar, platform = defaultPlatform, braceExpandMax = 10_000, }) {
+         this.relative = [];
+         this.absolute = [];
+         this.relativeChildren = [];
+         this.absoluteChildren = [];
+         this.platform = platform;
+         this.mmopts = {
++            braceExpandMax,
+             dot: true,
+             nobrace,
+             nocase,
+diff --git a/dist/esm/ignore.js b/dist/esm/ignore.js
+index 539c4a4fdebc4b036e5ca02060eae76572e5622d..64827d6e2cb366327ee8c8cfa7d1ab93b480a746 100644
+--- a/dist/esm/ignore.js
++++ b/dist/esm/ignore.js
+@@ -19,13 +19,14 @@ export class Ignore {
+     absoluteChildren;
+     platform;
+     mmopts;
+-    constructor(ignored, { nobrace, nocase, noext, noglobstar, platform = defaultPlatform, }) {
++    constructor(ignored, { nobrace, nocase, noext, noglobstar, platform = defaultPlatform, braceExpandMax = 10_000, }) {
+         this.relative = [];
+         this.absolute = [];
+         this.relativeChildren = [];
+         this.absoluteChildren = [];
+         this.platform = platform;
+         this.mmopts = {
++            braceExpandMax,
+             dot: true,
+             nobrace,
+             nocase,
+diff --git a/package.json b/package.json
+index 457c8b094f673af7752b4c1c97fca9fb04289fbf..1a1b3ff66c5b344b9d6fc14aee12b223e3b39b4b 100644
+--- a/package.json
++++ b/package.json
+@@ -14,17 +14,17 @@
+       ".": {
+         "import": {
+           "types": "./dist/esm/index.d.ts",
+-          "default": "./dist/esm/index.min.js"
++          "default": "./dist/esm/index.js"
+         },
+         "require": {
+           "types": "./dist/commonjs/index.d.ts",
+-          "default": "./dist/commonjs/index.min.js"
++          "default": "./dist/commonjs/index.js"
+         }
+       }
+     }
+   },
+-  "main": "./dist/commonjs/index.min.js",
+-  "module": "./dist/esm/index.min.js",
++  "main": "./dist/commonjs/index.js",
++  "module": "./dist/esm/index.js",
+   "types": "./dist/commonjs/index.d.ts",
+   "exports": {
+     "./package.json": "./package.json",
+@@ -41,11 +41,11 @@
+     ".": {
+       "import": {
+         "types": "./dist/esm/index.d.ts",
+-        "default": "./dist/esm/index.min.js"
++        "default": "./dist/esm/index.js"
+       },
+       "require": {
+         "types": "./dist/commonjs/index.d.ts",
+-        "default": "./dist/commonjs/index.min.js"
++        "default": "./dist/commonjs/index.js"
+       }
+     }
+   },
