@@ -38,4 +38,24 @@ describe("DOMPurify security regressions", () => {
     expect(container.querySelector("script, [onload], [onclick]")).toBeNull();
     expect(container.querySelector("a")?.hasAttribute("href")).toBe(false);
   });
+
+  // GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j: the sanitized string has no
+  // `{{`, but parsing it again joins the fragments into a template expression.
+  it.each([
+    [
+      "nested form",
+      "<form><div>{</form><form>{constructor.constructor('alert(1)')()}</form>}",
+    ],
+    [
+      "orphaned end tags",
+      "<b><i>}<x></x>}{</i>{constructor.constructor('alert(1)')()}</b>}",
+    ],
+  ])("keeps template expressions out after a reparse (%s)", (_, input) => {
+    const clean = DOMPurify.sanitize(input, { SAFE_FOR_TEMPLATES: true });
+    const container = document.createElement("div");
+    container.innerHTML = clean;
+
+    expect(clean).not.toMatch(/\{\{|\}\}/);
+    expect(container.textContent).not.toMatch(/\{\{|\}\}/);
+  });
 });
