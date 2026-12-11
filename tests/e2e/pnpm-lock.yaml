@@ -166,6 +166,7 @@ overrides:
   get-uri>basic-ftp: 6.2.6
   follow-redirects: '>=1.16.2 <2'
   ws: '>=8.23.0 <9'
+  css-what: '>=8.1.0 <9'
 
 patchedDependencies:
   http-cache-semantics@4.3.0: 10f814373e15493e8a475041e5ecf67775717842648b0879b8c6c26055cfcfe9
@@ -749,9 +750,9 @@ packages:
   css-select@5.2.2:
     resolution: {integrity: sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==}
 
-  css-what@6.2.2:
-    resolution: {integrity: sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==}
-    engines: {node: '>= 6'}
+  css-what@8.1.0:
+    resolution: {integrity: sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==}
+    engines: {node: '>=20.19.0'}
 
   data-uri-to-buffer@4.0.1:
     resolution: {integrity: sha512-0R9ikRb668HB7QDxT1vkpuUBtqc53YyAwMwGeUFKRojY/NWKvdZ+9UYtRfGmhqNbRkTSVpMbmyhXipFFv2cb/A==}
@@ -2600,7 +2601,7 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
       css-select: 5.2.2
-      css-what: 6.2.2
+      css-what: 8.1.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
       domutils: 3.2.2
@@ -2698,12 +2699,12 @@ snapshots:
   css-select@5.2.2:
     dependencies:
       boolbase: 1.0.0
-      css-what: 6.2.2
+      css-what: 8.1.0
       domhandler: 5.0.3
       domutils: 3.2.2
       nth-check: 2.1.1
 
-  css-what@6.2.2: {}
+  css-what@8.1.0: {}
 
   data-uri-to-buffer@4.0.1: {}
 

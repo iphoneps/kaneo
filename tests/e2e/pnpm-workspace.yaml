@@ -10,6 +10,9 @@ overrides:
   follow-redirects: ">=1.16.2 <2"
   # browserstack-node-sdk pins ws 8.21.0; 8.23.0 fixes GHSA-37g9-w4hg-h9qr.
   ws: ">=8.23.0 <9"
+  # cheerio-select and css-select 5 under browserstack-node-sdk ask for css-what ^6; 8.1.0 fixes
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (8.0 only went ESM-only).
+  css-what: ">=8.1.0 <9"
 allowBuilds:
   protobufjs: false
 patchedDependencies:
