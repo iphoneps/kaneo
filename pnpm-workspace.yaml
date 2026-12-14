@@ -47,6 +47,9 @@ overrides:
   source-map-js: ">=1.2.2 <2"
   katex: 0.19.1
   node-forge: ">=1.4.4 <2"
+  # react-native-svg pulls css-select 5, which asks for css-what ^6; 8.1.0 fixes GHSA-4x64-245j-54h4,
+  # GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff. 8.0 only went ESM-only, which require() loads on Node 20.19+.
+  css-what: ">=8.1.0 <9"
   "next@<16.4.5": 16.4.5
   vite@*: "catalog:"
   vitest@*: "catalog:"
