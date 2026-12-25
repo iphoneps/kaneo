@@ -13,9 +13,13 @@ overrides:
   # cheerio-select and css-select 5 under browserstack-node-sdk ask for css-what ^6; 8.1.0 fixes
   # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (8.0 only went ESM-only).
   css-what: ">=8.1.0 <9"
+  # cheerio, css-select 5 and htmlparser2 8 ask for domutils ^3; GHSA-42h4-gpjh-8xhf, GHSA-pvqx-4ghw-x6gp and
+  # GHSA-qx47-vpjg-465w are only fixed in 4.1.0 (ESM-only). See also patchedDependencies.
+  domutils: ">=4.1.0 <5"
 allowBuilds:
   protobufjs: false
 patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
   http-cache-semantics@4.3.0: patches/http-cache-semantics@4.3.0.patch
   # glob 10 under browserstack-node-sdk needs minimatch 9; GHSA-g3hv-75wg-m249 limits ship in 11.0.1
   # and the GHSA-c859-jr93-m5j4 escape() fix in 11.0.8.
